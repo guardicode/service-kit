@@ -1,5 +1,6 @@
 import re
-from typing import Callable, Final
+from collections.abc import Callable
+from typing import Final
 
 from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware

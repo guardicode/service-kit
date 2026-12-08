@@ -1,6 +1,6 @@
 from collections.abc import Iterable
 from http import HTTPStatus
-from typing import Annotated, Any, Type
+from typing import Annotated, Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -47,7 +47,7 @@ class ForbiddenRequestResponse(APIResponse):
     )
 
 
-_standard_responses: dict[HTTPStatus, dict[str, Type[BaseModel] | dict]] = {
+_standard_responses: dict[HTTPStatus, dict[str, type[BaseModel] | dict]] = {
     HTTPStatus.INTERNAL_SERVER_ERROR: {
         "content": {"application/json": {"schema": InternalServerErrorResponse.model_json_schema()}}
     },

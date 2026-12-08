@@ -1,5 +1,6 @@
+from collections.abc import Callable
 from http import HTTPStatus
-from typing import Any, Callable, Type
+from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -88,7 +89,7 @@ def register_default_error_handler(app: FastAPI):
 def handle_basic_error(
     request: Request,
     error: Exception,
-    response_type: Type[APIResponse],
+    response_type: type[APIResponse],
     status_code: HTTPStatus,
     message: str | None = None,
 ):
@@ -105,7 +106,7 @@ def handle_basic_error(
 def handle_structured_error(
     request: Request,
     error: StructuredError,
-    response_type: Type[APIResponse],
+    response_type: type[APIResponse],
     status_code: HTTPStatus,
 ):
     log_structured_error(error)
