@@ -39,9 +39,9 @@ F1_ENV_VAR: Final[str] = "TEST_F1"
         ["a , b,c", ("a", "b", "c")],
         ["c , z, b, a", ("c", "z", "b", "a")],
         ["a,b,3", ("a", "b", "3")],
-        ["", tuple()],
-        [",", tuple()],
-        ["[]", tuple()],
+        ["", ()],
+        [",", ()],
+        ["[]", ()],
     ],
 )
 def test_string_list_variable(

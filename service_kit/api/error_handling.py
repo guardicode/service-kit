@@ -64,7 +64,7 @@ async def default_error_handler_middleware(request: Request, call_next: Callable
         return handle_structured_error(
             request, err, InternalServerErrorResponse, HTTPStatus.INTERNAL_SERVER_ERROR
         )
-    except Exception as err:
+    except Exception as err:  # noqa: BLE001
         return handle_basic_error(
             request, err, InternalServerErrorResponse, HTTPStatus.INTERNAL_SERVER_ERROR
         )

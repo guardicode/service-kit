@@ -74,7 +74,7 @@ def start_service(tmpdir_factory: pytest.TempdirFactory):
         server_process.terminate()
         server_process.wait(5)
     except subprocess.TimeoutExpired:
-        warnings.warn("The server did not shutdown gracefully")
+        warnings.warn("The server did not shutdown gracefully", stacklevel=1)
         server_process.kill()
 
 
@@ -95,7 +95,7 @@ def build_service(tmp_dir: Path):
 def test_service_success():
     test_input = "test-string"
 
-    response = requests.post(f"{ENDPOINT_URL}/{test_input}")
+    response = requests.post(f"{ENDPOINT_URL}/{test_input}", timeout=30)
 
     assert response.ok
     assert response.json() == test_input
@@ -103,7 +103,7 @@ def test_service_success():
 
 def test_service_timeout(request_id: str):
 
-    response = requests.post(f"{ENDPOINT_URL}/timeout")
+    response = requests.post(f"{ENDPOINT_URL}/timeout", timeout=30)
 
     assert not response.ok
     assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR
@@ -113,7 +113,7 @@ def test_service_timeout(request_id: str):
 
 def test_service_unexpected_error(request_id: str):
 
-    response = requests.post(f"{ENDPOINT_URL}/error")
+    response = requests.post(f"{ENDPOINT_URL}/error", timeout=30)
 
     assert not response.ok
     assert response.status_code == HTTPStatus.INTERNAL_SERVER_ERROR

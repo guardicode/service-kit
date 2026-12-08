@@ -40,7 +40,7 @@ class StructuredError(Exception):
         try:
             return self._attributes[name]
         except KeyError:
-            raise AttributeError(name)
+            raise AttributeError(name)  # noqa: B904
 
     @property
     def structured_error(self) -> dict[str, Any]:

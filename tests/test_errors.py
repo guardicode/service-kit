@@ -24,7 +24,7 @@ def test_attributes():
 
 def test_unknown_attribute():
     with pytest.raises(AttributeError):
-        STRUCTURED_ERROR.unknown
+        _ = STRUCTURED_ERROR.unknown
 
 
 def test_str():

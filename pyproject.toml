@@ -58,11 +58,19 @@ max-complexity = 10
   "F401", # Re-exports
   "I001", # Import order may matter; isort skipped these files too
 ]
+"service_kit/api/__init__.py" = [
+  "E402", # require_extra() must run before the imports
+]
+"service_kit/base_model.py" = [
+  "RUF012", # pydantic model_config dicts
+]
 "tests/**" = [
   "S101", # pytest relies on assert
   "S105", # Hardcoded passwords are fine in test fixtures
   "S106",
   "S108", # Temp file paths are fine in tests
+  "S603", # Tests start the service with a fixed command
+  "S701", # The test template renders Python, not HTML
 ]
 
 [tool.ruff.lint.isort]
