@@ -90,6 +90,7 @@ def _read_yaml_file(
                     "deprecated and will be removed in v3.0.0 of Service-Kit."
                 ),
                 DeprecationWarning,
+                stacklevel=1,
             )
 
         return (
@@ -110,7 +111,7 @@ def _read_yaml_file(
             field=str(err),
         )
         return unknown_git_status
-    except Exception as err:
+    except Exception as err:  # noqa: BLE001
         logger.warning(
             "Failed to read git status from YAML file",
             path=git_status_yaml_path,
@@ -121,7 +122,7 @@ def _read_yaml_file(
 
 def _pwd_in_git_repository() -> bool:
     try:
-        subprocess.run(
+        subprocess.run(  # noqa: S603, UP022
             [GIT, "rev-parse", "--is-inside-work-tree"],  # type: ignore[list-item]
             check=True,
             stdout=subprocess.PIPE,
@@ -134,15 +135,18 @@ def _pwd_in_git_repository() -> bool:
 
 
 def _get_commit_id():
-    process = subprocess.run(
-        [GIT, "rev-parse", "HEAD"], check=True, stdout=subprocess.PIPE, text=True  # type: ignore[list-item]  # noqa: E501
+    process = subprocess.run(  # noqa: S603
+        [GIT, "rev-parse", "HEAD"],  # type: ignore[list-item]
+        check=True,
+        stdout=subprocess.PIPE,
+        text=True,
     )
     return process.stdout.strip()
 
 
 def _get_parents():
-    process = subprocess.run(
-        [GIT, "rev-list", "--parents", "-n", "1", "HEAD"],  # type: ignore[list-item]  # noqa: E501
+    process = subprocess.run(  # noqa: S603
+        [GIT, "rev-list", "--parents", "-n", "1", "HEAD"],  # type: ignore[list-item]
         check=True,
         stdout=subprocess.PIPE,
         text=True,
@@ -157,7 +161,7 @@ def _get_parents():
 
 def _get_repository_status():
     try:
-        subprocess.run(
+        subprocess.run(  # noqa: S603, UP022
             [GIT, "diff-index", "--quiet", "HEAD"],  # type: ignore[list-item]
             check=True,
             stdout=subprocess.PIPE,
@@ -169,8 +173,11 @@ def _get_repository_status():
 
 
 def _get_tags():
-    process = subprocess.run(
-        [GIT, "tag", "--points-at", "HEAD"], check=True, stdout=subprocess.PIPE, text=True  # type: ignore[list-item]  # noqa: E501
+    process = subprocess.run(  # noqa: S603
+        [GIT, "tag", "--points-at", "HEAD"],  # type: ignore[list-item]
+        check=True,
+        stdout=subprocess.PIPE,
+        text=True,
     )
     tags = process.stdout.strip().split("\n")
 

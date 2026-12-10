@@ -25,7 +25,7 @@ class ServiceKitBaseModel(InfectionMonkeyBaseModel):
         # insulated from changes in design or API (e.g. switching from Pydantic v1 to v2 or
         # abandoning Pydantic altogether). This includes insulating our components from Pydantic's
         # ValidationError (see
-        # https://github.com/guardicode/monkeytypes/blob/95c0c9784b86b48562b6afd0ab7c4d078f66182d/monkeytypes/base_models.py#L35-L53  # noqa: E501
+        # https://github.com/guardicode/monkeytypes/blob/95c0c9784b86b48562b6afd0ab7c4d078f66182d/monkeytypes/base_models.py#L35-L53
         # for more details.
         #
         # FastAPI is tightly coupled to Pydantic, and this coupling provides a lot of value. One
